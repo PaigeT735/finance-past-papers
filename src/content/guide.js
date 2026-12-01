@@ -2,9 +2,10 @@ import { t } from '../lib/tag.js';
 
 /**
  * Trends & Predictions: built from the five past papers on this site
- * (Apr 2020, May 2021, May 2022, Dec 2024, Dec 2025). No lecture notes,
- * slides or problem sets were available, so every claim here is based on
- * the papers alone.
+ * (Apr 2020, May 2021, May 2022, Dec 2024, Dec 2025), the 2026/27 lecture
+ * slides (L1, L2, L4–L14), lecture notes L1–L11 and reading notes
+ * (S&S Ch 6, 8, 9, 12, 13, 15, 16; Brealey Ch 1, 5), following the
+ * five-paper analysis of 1 December 2026.
  */
 const Y = '✓';
 const C = '✓ (Q1)';
@@ -16,7 +17,7 @@ export default {
   title: 'Trends & Predictions',
   short: 'Trends',
   accent: 'general',
-  summary: t`What has come up in the five past papers on this site, what repeats, what is likely this time, and how to revise. **Based on the past papers only:** no lecture notes or slides were available, so treat predictions as evidence-based guesses, not certainties. The three **Mock** tabs put these predictions into full practice papers.`,
+  summary: t`What has come up in the five past papers on this site, what repeats, what is likely this time, and how to revise. **Based on the five past papers and this year's lecture slides and readings**, so you can see both what is always asked and what is taught but has never been asked. Predictions are evidence-based guesses, not certainties. **Mocks D, E and F** put them into full practice papers.`,
   sections: [
     /* ------------------------------------------------------------------ */
     {
@@ -25,9 +26,11 @@ export default {
       blocks: [
         {
           list: [
-            '**Five papers:** April 2020, May 2021, May 2022, December 2024 and December 2025 (no 2023 paper was available).',
-            '**Not available:** lecture notes, slides, tutorials, problem sets or readings. The December 2025 paper cites **Schoenmaker & Schramade** (long-term value creation), which suggests the current course uses their book Principles of Sustainable Finance; that material is not on this site, so check your notes for it.',
-            'Five papers is a small sample: patterns below are strong where a topic appears in **all five**, weaker where it appears once or twice.',
+            '**Five past papers:** April 2020 and May 2021 (online, open book), May 2022, December 2024 and December 2025 (closed book). That is **50 question parts**.',
+            '**2026/27 lecture slides:** Lectures 1, 2 and 4–14 (Dr Martha O\'Hagan), plus your notes for Lectures 1–11 and the Excel examples.',
+            '**Readings:** chapter notes on Schoenmaker & Schramade (S&S) Chapters 6, 8, 9, 12, 13, 15 and 16, and Brealey et al. Chapters 1 and 5.',
+            { label: 'Not available, so treat these areas with more caution', items: ['The **Lecture 3** deck (annuities): its content is inferred from the Excel workbook and Brealey Chapter 5.', '**Lectures after 14:** capital structure, payouts, working capital and any macro material come from S&S and the papers only.', '**Working capital** is examined every year but is **not on this year\'s course overview slide**, so check Blackboard.', 'A 2023 paper, the in-class test and a module descriptor.'] },
+            'Five papers is a small sample: patterns are strong where a topic appears in **all five**, weaker where it appears once or twice.',
           ],
         },
       ],
@@ -92,6 +95,47 @@ export default {
     },
     /* ------------------------------------------------------------------ */
     {
+      id: 'course',
+      title: 'Course content vs past exams',
+      blocks: [
+        {
+          paras: ['**About two thirds of what is taught has never been examined directly.** The papers draw almost entirely on governance (L2), capital budgeting (L8–L10), cost of capital (L13–L14) and three topics beyond the slides seen: capital structure, payouts and working capital. The bond, equity, risk and time-value lectures (L2–L7, L11–L12) are badly under-examined.'],
+          table: {
+            columns: ['Lecture / reading', 'What is taught', 'Examined', 'Taught but never examined'],
+            rows: [
+              ['**L1** Objective of the company; types of firm (S&S Ch 1–2; Brealey Ch 1)', 'Shareholder, refined shareholder, stakeholder and integrated models; FV, SV, EV; externalities; CFO decisions; sole trader, partnership, corporation, co-ops, B Corps, state bodies', 'Only as the premise of agency questions (2021 Q2, 2025 Q1a)', 'Models of the firm as a question; forms of business; why "maximise profit" is ill-defined; ethics and reputation'],
+              ['**L2** Corporate governance; accounting vs finance', 'Agency problems; asymmetric information; six mitigation mechanisms; board independence; failures (Nestlé, Enron, VW, Wirecard); book vs market value; M/B and P/E', 'Agency **5/5**', 'Board-independence tests; why governance fails; ownership structures; book vs market value; M/B and P/E; limits of accounting data'],
+              ['**L2–L3** Time value of money (Brealey Ch 5)', 'PV and FV; solving for r; annuities; perpetuities and growing perpetuities; APR vs EAR; real vs nominal (Fisher)', 'Never as a topic (used inside DDM and WACC)', '**All of it**'],
+              ['**L4** Bonds', 'Debt vs equity for issuer and investor; bank loan vs bond; primary vs secondary; secured, floating; green and social bonds; pricing', 'Debt vs equity 3/5', 'Bank loans vs bonds; bond types; green/social bonds; pricing a bond numerically'],
+              ['**L5** Coupons, prices and yields (S&S Ch 8)', 'What sets the coupon; credit ratings; YTM; price–yield link; pull to par; credit spread; yield curve; comparing coupons across issuers and years', 'Coupon vs yield 3/5', 'Ratings, spreads, the yield curve; Ireland 1996 vs now, Germany vs Italy, 2y vs 10y; any price calculation; duration'],
+              ['**L6** Equities (S&S Ch 9)', 'Angels, VC, PE; IPO and SEO (LinkedIn, Facebook); common vs preference shares; book, market, liquidation value; comparables (P/E, P/B, EV/EBITDA); growth vs income stocks', '**Never**', '**All of it**'],
+              ['**L7** Valuing shares', 'DDM with zero, constant and non-constant growth; intrinsic vs market value; why firms watch their share price; non-payers; dividend yield + capital gains yield', 'Non-constant DDM (2025); share price monitoring (2020)', 'Constant growth; over/undervaluation; expected-return split; valuing non-payers'],
+              ['**L8** Capital budgeting I (S&S Ch 5–6)', 'NPV rule; IRR; SV and EV in project returns; how externalities become material (carbon tax, regulation, reputation)', 'Methods **5/5**', 'NPV/IRR as a calculation; SV/EV and internalisation entirely'],
+              ['**L9** Capital budgeting II', 'IRR problems; payback and discounted payback; PI and capital rationing; behavioural bias', 'Methods **5/5**', 'Capital rationing calculation; overconfidence and optimism (S&S 6.3)'],
+              ['**L10** Which cash flows?', 'Cash flow vs profit; eight rules; Toys Ahoy; limits of project analysis', '3/5 + one NPV calculation (2022)', 'Qualitative limits of appraisal; working capital in project cash flows'],
+              ['**L11** Risk and return (S&S Ch 12)', 'Risk aversion; long-run asset returns; maturity vs risk premium; mean, variance, σ; unique vs market risk; diversification', '**Never**', '**All of it, including every calculation**'],
+              ['**L12** Diversification and the CAPM', 'Correlation; portfolio risk; CAPM; beta; judging a fund\'s expected return', 'CAPM intuition 3/5; CAPM in WACC', 'Portfolio calculations; beta interpretation; under/overpriced shares'],
+              ['**L13** Cost of debt and equity (S&S Ch 13)', 'Required return; g = plowback × ROE; DDM vs CAPM; cost of debt = YTM; preference shares; market weights', 'WACC calc 3/5; why WACC **5/5**', 'Plowback × ROE; DDM vs CAPM pros and cons; preference shares'],
+              ['**L14** WACC', 'Market weights (incl. via M/B); tax; leverage and beta; hurdle rate; company vs project rate', '**5/5** (concept)', 'Tax and leverage effects on WACC; market value via M/B'],
+              ['**S&S Ch 15** Capital structure', 'MM I and II; tax shield; distress; trade-off; agency costs; pecking order; market timing; E and S effects', 'Theories **5/5**', 'MM and tax-shield calculations; distress costs alone; market timing; E and S effects on leverage'],
+              ['**S&S Ch 16** Issues and payouts', 'IPO, SEO and rights issues; hot and cold markets; announcement effect; dividend timeline; splits and stock dividends; buybacks; catering', 'Dividends **5/5**; buybacks 2020', 'Equity and rights issues; splits and stock dividends; catering; buyback timing'],
+              ['**Working capital** (every paper; not on the 2026 overview slide)', 'Components; liquidity vs profitability; CCC; liquidity ratios; financing strategies', 'Conflicts and components **5/5**', 'Liquidity ratios; cross-industry comparison; negative CCC'],
+              ['**Macro / FT reading**', 'Inflation and deflation; rates and yields', '2025 Q5a', 'Central-bank rate rises and asset values; sovereign spreads'],
+            ],
+          },
+        },
+        {
+          heading: 'The biggest gaps',
+          list: [
+            { label: 'Whole lectures never examined', items: ['**L6 Equities:** raising equity, IPOs, preference shares, comparables.', '**L11 Risk and return:** return and standard deviation, risk premia, unique vs market risk.', '**Time value of money:** annuities, perpetuities, EAR, Fisher.'] },
+            { label: 'Calculations taught with worked examples but never set', items: ['Bond price and holding-period return.', 'Payback, PI and capital rationing.', 'Portfolio return and risk.', 'Constant-growth DDM and plowback × ROE.', 'Comparables valuation.', 'MM with taxes.', 'Rights issues.'] },
+            '**The S&S sustainability layer:** SV and EV in investment decisions (L8 slides 5–6), E and S effects on capital structure, and green bonds. Since 2025 cited S&S by name, this is the **most likely new source of an essay**.',
+          ],
+        },
+      ],
+    },
+    /* ------------------------------------------------------------------ */
+    {
       id: 'patterns',
       title: 'Patterns and trends',
       blocks: [
@@ -140,37 +184,70 @@ export default {
       title: 'Predictions',
       blocks: [
         {
-          paras: ['Probabilities are judgements from the five papers, not certainties.'],
+          heading: 'The expected paper',
+          list: [
+            '**Question 1:** agency plus one other staple (2 × 20 marks). Question 1 has never contained a calculation.',
+            '**A WACC calculation** paired with a conceptual follow-up, probably with a new twist in the inputs.',
+            '**Essays** on capital budgeting, capital structure, payouts and working capital, each reworded.',
+            '**One or two less familiar parts**, most likely from bonds, risk and diversification, or the S&S sustainability angle.',
+            'Probabilities are judgements from five papers and the course content, not certainties.',
+          ],
+        },
+        {
+          heading: 'Tier A: high-probability topics (recurring patterns)',
           table: {
-            columns: ['Likelihood', 'Topic', 'Evidence and likely form'],
+            columns: ['Topic', 'Evidence', 'Likely format and new angle'],
             rows: [
-              ['**High**', 'Agency problems / long-term value (probably in Q1)', '5/5 papers, Q1 in the last three. Expect "why managers may not act in the firm\'s long-term interest + measures + do they work".'],
-              ['**High**', 'WACC calculation + why WACC is calculated', 'Calculation in all three closed-book papers; purpose in all five. Expect a bond below par, CAPM and DGM, a tax rate.'],
-              ['**High**', 'Capital structure theories', '5/5. M&M with and without taxes, trade-off, pecking order, and how optimal structure varies by firm or "in reality".'],
-              ['**High**', 'Dividend policy', '5/5. Why it matters despite M&M; signalling, clienteles, taxes, buybacks.'],
-              ['**High**', 'Working capital', '5/5. Components, conflicts, factors affecting how much to hold.'],
-              ['**High**', 'Capital budgeting methods (payback, IRR, PI, ARR)', '5/5. Uses and drawbacks; possibly with a short calculation.'],
-              ['**Medium–high**', 'Relevant cash flows / NPV inputs', 'Last three papers in a row.'],
-              ['**Medium**', 'Debt vs equity (investor or issuer)', 'Last three papers in a row.'],
-              ['**Medium**', 'CAPM intuition', '3/5, but absent in 2025: a return is plausible.'],
-              ['**Medium**', 'Bond prices and yields', '3/5, last in 2024.'],
-              ['**Medium**', 'DDM / share valuation calculation', 'New in 2025; new calculation types have tended to stay.'],
-              ['**Medium**', 'NPV calculation with tax, depreciation and working capital', 'Only 2022, but it is the natural calculation for the capital budgeting topic.'],
-              ['**Lower**', 'Inflation and deflation', 'New in 2025 only.'],
-              ['**Lower**', 'Share buybacks as a full question; secondary-market prices', '2020 only.'],
+              ['**Agency and governance**', '5/5, in Question 1 four times', 'Q1, 20 marks. "Describe four mechanisms" has been asked to death, so expect **evaluation**: executive pay design, why governance fails, ownership structures, or debt as a discipline device'],
+              ['**Working capital**', '5/5, three times with near-identical wording', '15–20 marks. Most likely components and conflicts; a **CCC or liquidity-ratio** angle is the natural next step'],
+              ['**Capital budgeting methods**', '5/5', '15 marks descriptive, or a calculation (payback, **PI under capital rationing**, NPV vs IRR ranking). Behavioural bias is the S&S angle'],
+              ['**Capital structure theories**', '5/5', '15 marks: MM, trade-off, pecking order, plus "applicability" or "which firms". An **MM/tax-shield calculation** is possible'],
+              ['**Payout policy**', '5/5', '10–20 marks: why dividends matter despite MM, buybacks, signalling, non-payers'],
+              ['**WACC calculation + "why calculate WACC"**', 'Calculation on every closed-book paper; concept 5/5', '15 + 15 or 10 + 10 + 10 in one question. Expect a twist: a second debt issue, preference shares, a risk premium given directly, a **project NPV using the WACC**'],
             ],
           },
         },
         {
-          heading: 'Not seen recently but plausible',
-          list: [
-            '**A numerical NPV with depreciation, tax, salvage and working capital** (last in 2022).',
-            '**Bond pricing or YTM calculation**: bonds are examined in words but never yet numerically.',
-            '**IRR, payback or PI calculations** to go with the "methods" essay.',
-            t`**M&M with numbers** ($V_L = V_U + T_cD$, cost of equity rising with leverage).`,
-            '**Real vs nominal discount rates** (Fisher), given the 2025 inflation question.',
-            '**Sustainable finance / long-term value** beyond the agency framing (Schoenmaker & Schramade).',
-          ],
+          heading: 'Tier B: underrepresented topics that may now appear',
+          table: {
+            columns: ['Topic', 'Why it is due', 'Likely format'],
+            rows: [
+              ['**Risk, return and diversification** (L11–L12)', 'Two full lectures; only "CAPM intuition" ever asked', 'Expected return and σ from scenarios; portfolio risk and correlation; systematic vs unique risk'],
+              ['**Bond pricing and yields** (L4–L5)', 'Two lectures; three conceptual parts but never a number', 'Price a bond and its holding-period return after a yield change; why coupons differ across issuers and over time; credit ratings'],
+              ['**Share valuation** (L6–L7)', 'DDM first set as a calculation in 2025', 'Constant growth, plowback × ROE, intrinsic vs market price; comparables'],
+              ['**Debt vs equity**', '3/5, but only from one angle', 'Issuer\'s view, preference shares, bank loan vs bond'],
+              ['**Relevant cash flows and NPV inputs**', '3/5', 'A full cash-flow NPV (last set in 2022), or behavioural bias in forecasts'],
+              ['**Inflation and interest rates**', 'New in 2025; FT reading is required', 'Rate rises and asset values; real vs nominal'],
+            ],
+          },
+        },
+        {
+          heading: 'Tier C: less predictable topics that test breadth',
+          table: {
+            columns: ['Topic', 'Why it could appear'],
+            rows: [
+              ['Objective of the firm and forms of business organisation', 'Lecture 1 has never been asked directly'],
+              ['Social and environmental value in investment decisions', 'S&S cited by name in 2025; L8 has two slides on internalisation'],
+              ['Book vs market value; M/B and P/E', 'Taught in L2 and L6 with real company examples'],
+              ['Raising equity: angels, VC, IPOs, rights issues', 'L6 and S&S 16.1; never examined'],
+              ['Time value of money: annuities, perpetuities, EAR', 'The foundation of the course; never examined as a topic'],
+              ['Stock splits, stock dividends, buyback timing, catering', 'S&S Chapter 16 detail beyond "why dividends matter"'],
+              ['Financial distress costs; market timing; E and S effects on leverage', 'S&S Chapter 15 beyond the three theories'],
+              ['Negative cash conversion cycles; cross-industry working capital', 'A fresh angle on a topic that is certain to appear'],
+            ],
+          },
+        },
+        {
+          heading: 'Where each mock part comes from',
+          table: {
+            columns: ['Mock', 'Parts and tiers'],
+            rows: [
+              ['**Mock D** (most likely)', '1(a) executive pay (A) · 1(b) working-capital ratios, two industries (A + C) · 2(a) capital rationing with PI (A + B) · 2(b) overconfidence and optimism (B) · 3 scenario risk and return, portfolio, risk premia (B) · 4 WACC + project NPV (A) · 5(a) ex-dividend, split, stock dividend (C) · 5(b) why investors prefer dividends (A)'],
+              ['**Mock E** (never-examined lectures)', '1(a) forms of business and models of the firm (C) · 1(b) book vs market, M/B and P/E (C) · 2(a) time value of money (C) · 2(b) rate rises and asset values (B) · 3(a) comparables (B) · 3(b) constant-growth DDM (B) · 3(c) raising equity (C) · 4 carbon tax in NPV and S&S value (C) · 5(a) rights issue (C) · 5(b) distress costs (C)'],
+              ['**Mock F** (breadth)', '1(a) agency by ownership type (A) · 1(b) debt as discipline (A) · 1(c) negative CCC (C) · 2 bond returns and coupons (B) · 3(a) beta, CAPM vs DGM, plowback (B) · 3(b) diversification and conglomerates (B) · 4(a) trade-off and MM with numbers (A) · 4(b) market timing (C) · 5 Fisher, buybacks at the wrong price, preference shares (B/C)'],
+            ],
+          },
+          paras: ['None of the mock parts repeats a question from the five real papers.'],
         },
       ],
     },
@@ -195,7 +272,10 @@ export default {
               ['10', 'CAPM intuition', '3/5', 'Systematic vs specific risk, beta, SML, limits'],
               ['11', 'Bonds: prices, yields, coupon vs yield', '3/5', 'Inverse relationship, causes, a quick price calculation'],
               ['12', 'DDM (one- and two-stage)', 'New in 2025', 'Two-stage valuation in under 10 minutes'],
-              ['13', 'Inflation/deflation; secondary markets', 'Single appearances', 'One page of notes each'],
+              ['13', 'Risk, return and diversification', 'Two lectures, never examined (Tier B)', 'Expected return and σ from scenarios; portfolio σ; why correlation matters'],
+              ['14', 'Time value of money; equity raising; comparables', 'Never examined (Tier C)', 'Perpetuities, annuity payments, EAR; TERP; P/E and EV/EBITDA valuation'],
+              ['15', 'S&S social and environmental value', 'Most likely new essay source', 'Internalisation channels with examples; carbon cost inside an NPV'],
+              ['16', 'Inflation/deflation; secondary markets', 'Single appearances', 'One page of notes each'],
             ],
           },
         },
@@ -217,7 +297,7 @@ export default {
             '**7. "Apart from NPV, what capital budgeting methods … uses and drawbacks."** (15–20 marks)',
             '**8. "Which cash flows should be included / excluded?" or "NPV is only as good as its inputs."** (15–20 marks)',
             '**9. "Pros and cons of debt and equity for investors and/or firms."** (10–15 marks)',
-            '**10. A short calculation:** two-stage DDM, NPV with tax and working capital, or bond price/yield. (10–15 marks)',
+            '**10. A short calculation from an unexamined lecture:** scenario risk and return, bond price and holding-period return, capital rationing with PI, constant-growth DDM with plowback × ROE, comparables, a rights issue or MM with taxes. (10–15 marks)',
           ],
         },
       ],
@@ -236,7 +316,13 @@ export default {
               ['CAPM', t`$r_E = r_f + \beta(r_m - r_f)$`],
               ['Dividend growth model', t`$r_E = \frac{D_1}{P_0} + g$; $\;D_1 = D_0(1 + g)$ if "recently paid"`],
               ['Gordon growth / two-stage DDM', t`$P_0 = \frac{D_1}{r - g}$; two-stage: PV of each high-growth dividend + $\frac{P_N}{(1+r)^N}$ with $P_N = \frac{D_{N+1}}{r - g}$`],
-              ['NPV / IRR / PI', t`$NPV = -C_0 + \sum \frac{C_t}{(1+r)^t}$; IRR makes NPV = 0; $PI = \frac{PV(\text{inflows})}{C_0}$`],
+              ['NPV / IRR / PI', t`$NPV = -C_0 + \sum \frac{C_t}{(1+r)^t}$; IRR makes NPV = 0; $PI = \frac{NPV}{C_0}$ (lecture) or $\frac{PV(\text{inflows})}{C_0}$: same ranking`],
+              ['Time value of money', t`Perpetuity $\frac{C}{r}$; growing $\frac{C_1}{r - g}$; annuity $C\frac{1 - (1+r)^{-n}}{r}$; $EAR = (1 + \frac{APR}{m})^m - 1$`],
+              ['Risk and return', t`$E(r) = \sum p_s r_s$; $\sigma = \sqrt{\sum p_s(r_s - E(r))^2}$; $\beta = \rho\,\sigma_i / \sigma_m$`],
+              ['Growth from plowback', t`$g = b \times ROE$ with $b = 1 - \text{payout}$; $r = \frac{D_1}{P_0} + g$ (dividend yield + capital gains yield)`],
+              ['Comparables', t`Equity $= P/E \times$ earnings; $EV = \text{multiple} \times EBITDA$, equity $= EV - \text{net debt}$`],
+              ['Rights issue', t`$TERP = \frac{N P_0 + N_{new} P_{issue}}{N + N_{new}}$; right $= TERP - P_{issue}$ per new share`],
+              ['Liquidity ratios', 'Current = CA ÷ CL; quick = (CA − inventory) ÷ CL; inventory and payable days on cost of sales, receivable days on sales'],
               ['Operating cash flow', t`$OCF = (R - E)(1 - T) + T \times Dep$`],
               ['After-tax salvage', t`$S - T(S - BV)$; working capital: build-up = outflow, recovered at the end`],
               ['Bond price', t`$P = \sum \frac{C}{(1+y)^t} + \frac{F}{(1+y)^n}$; coupon < yield ⇔ price < par`],
@@ -268,6 +354,11 @@ export default {
             '**Nominal vs real:** discount nominal cash flows at a nominal rate.',
             '**M&M tax shield:** the annual saving is T × interest; T × D is its present value.',
             '**Essays:** lists without explanation score low. For each point: explain → example → evaluate. Answer every part of the question ("and do they work?", "for investors **and** firms", "how applicable in reality?").',
+            '**Capital rationing:** PI ranking is only optimal for divisible projects. With whole projects, check combinations that use the budget.',
+            '**Plowback, not payout:** g = (1 − payout) × ROE, and D₁ = payout × next year\'s EPS.',
+            '**Bond a year later:** count the years left (n − 1), and include the coupon in the holding-period return.',
+            '**Comparables:** subtract net debt from EV before dividing by shares.',
+            '**Rights issues:** the discount hurts only shareholders who neither take up nor sell their rights.',
             '**Rubric:** answer exactly two optional questions; extra ones are not marked.',
           ],
         },
@@ -283,14 +374,15 @@ export default {
           table: {
             columns: ['Session', 'Focus', 'What to do'],
             rows: [
-              ['1', 'WACC + CAPM + DGM', 'Redo the WACC questions from May 2022, Dec 2024, Dec 2025 and the three mocks without notes. Learn the D₀/D₁ and market-value traps.'],
+              ['1', 'WACC + CAPM + DGM', 'Redo the WACC questions from May 2022, Dec 2024, Dec 2025 and Mock D Q4 without notes. Learn the D₀/D₁ and market-value traps.'],
               ['2', 'Agency & long-term value', 'Write a full 20-mark plan from memory; compare with May 2022 Q1a, Dec 2024 Q1b, Dec 2025 Q1a, Apr 2020 Q1b, May 2021 Q2.'],
               ['3', 'Capital structure + debt vs equity', 'M&M formulas with and without tax, trade-off, pecking order, examples by industry; the four-box debt/equity table.'],
               ['4', 'Dividends + buybacks + DDM', 'M&M irrelevance with the homemade-dividend example; 6 reasons it matters; one- and two-stage DDM calculations.'],
-              ['5', 'Capital budgeting + cash flows', 'Methods essay; include/exclude list; the May 2022 Q5 NPV and the mock NPVs.'],
+              ['5', 'Capital budgeting + cash flows', 'Methods essay; include/exclude list; the May 2022 Q5 NPV; capital rationing (Mock D Q2a); carbon cost in NPV (Mock E Q4a).'],
               ['6', 'Working capital + bonds + CAPM intuition', 'Working capital essay with CCC; bond price/yield causes and one price calculation; CAPM in five sentences.'],
-              ['7', 'Timed mocks', 'Sit Mock A, B or C in 2 hours closed book, then mark yourself with the marking guides. Note the weakest topic and revisit it.'],
-              ['Final day', 'Lighter topics + review', 'Inflation/deflation, secondary markets; re-read the traps list and the formula sheet.'],
+              ['7', 'Never-examined lectures (Tier B/C)', 'Scenario risk and return (Mock D Q3), time value of money (Mock E Q2a), comparables, DDM and rights issues (Mock E Q3, Q5a), bond returns (Mock F Q2a), MM with numbers (Mock F Q4a).'],
+              ['8', 'Timed mocks', 'Sit Mock D first (most likely), then E and F, each in 2 hours closed book. Mark yourself with the marking guides and revisit the weakest topic.'],
+              ['Final day', 'Lighter topics + review', 'S&S social and environmental value, forms of business, inflation; re-read the traps list and the formula sheet.'],
             ],
           },
         },

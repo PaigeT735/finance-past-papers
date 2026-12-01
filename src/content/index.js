@@ -8,14 +8,14 @@ import dec2024 from './papers/2024-12.js';
 import may2022 from './papers/2022-05.js';
 import may2021 from './papers/2021-05.js';
 import apr2020 from './papers/2020-04.js';
-import mockA from './papers/mock-a.js';
-import mockB from './papers/mock-b.js';
-import mockC from './papers/mock-c.js';
+import mockD from './papers/mock-d.js';
+import mockE from './papers/mock-e.js';
+import mockF from './papers/mock-f.js';
 import GUIDE_PAGE from './guide.js';
 import formulaSheet from './formula-sheet.js';
 import { TOPICS } from './topics.js';
 
-export const PAPERS = [dec2025, dec2024, may2022, may2021, apr2020, mockA, mockB, mockC];
+export const PAPERS = [dec2025, dec2024, may2022, may2021, apr2020, mockD, mockE, mockF];
 export const GUIDE = GUIDE_PAGE;
 export const FORMULA_SHEET = formulaSheet;
 

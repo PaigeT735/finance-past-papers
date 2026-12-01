@@ -15,6 +15,11 @@ export const TOPICS = [
   { id: 'valuation', label: 'Share valuation (DDM)' },
   { id: 'dividends', label: 'Dividend policy' },
   { id: 'macro', label: 'Inflation, deflation & the economy' },
+  { id: 'time-value', label: 'Time value of money' },
+  { id: 'risk-return', label: 'Risk, return & diversification' },
+  { id: 'raising-equity', label: 'Raising equity & payouts mechanics' },
+  { id: 'sustainable-finance', label: 'Social & environmental value' },
+  { id: 'business-forms', label: 'Forms of business & the objective of the firm' },
 ];
 
 export const topicById = new Map(TOPICS.map((t) => [t.id, t]));

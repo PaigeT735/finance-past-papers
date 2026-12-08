@@ -12,15 +12,18 @@ import mockD from './papers/mock-d.js';
 import mockE from './papers/mock-e.js';
 import mockF from './papers/mock-f.js';
 import GUIDE_PAGE from './guide.js';
+import REVIEW_PAGE from './review.js';
 import formulaSheet from './formula-sheet.js';
 import { TOPICS } from './topics.js';
 
 export const PAPERS = [dec2025, dec2024, may2022, may2021, apr2020, mockD, mockE, mockF];
 export const GUIDE = GUIDE_PAGE;
+export const REVIEW = REVIEW_PAGE;
+export const GUIDES = [REVIEW_PAGE, GUIDE_PAGE];
 export const FORMULA_SHEET = formulaSheet;
 
 /** Pages in tab order: formula sheet, trends, past exams (newest first), then the mock exams. */
-export const SECTIONS = [FORMULA_SHEET, GUIDE, ...PAPERS];
+export const SECTIONS = [FORMULA_SHEET, REVIEW, GUIDE, ...PAPERS];
 export const sectionById = new Map(SECTIONS.map((s) => [s.id, s]));
 
 /** Question parts: partId -> { part, question, section } */

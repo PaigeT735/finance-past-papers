@@ -34,7 +34,7 @@ function checkRich(str, where) {
     errors.push(`${where}: expected a string, got ${typeof str}`);
     return;
   }
-  const dollarCount = (str.match(/\$/g) || []).length;
+  const dollarCount = (str.replace(/\\\$/g, '').match(/\$/g) || []).length;
   if (dollarCount % 2 !== 0) errors.push(`${where}: unbalanced $ delimiters`);
   for (const seg of segments(str)) {
     if (seg.type === 'inline') render(seg.value, false, where);
@@ -133,8 +133,8 @@ for (const paper of PAPERS) {
 }
 
 // ---- Trends guide ----
-const { GUIDE } = await import('../src/content/index.js');
-for (const sec of GUIDE.sections) {
+const { GUIDES } = await import('../src/content/index.js');
+for (const sec of GUIDES.flatMap((g) => g.sections)) {
   (sec.blocks ?? []).forEach((b, i) => {
     const w = `guide/${sec.id}[${i}]`;
     [].concat(b.paras ?? []).forEach((x) => checkRich(x, `${w}.paras`));

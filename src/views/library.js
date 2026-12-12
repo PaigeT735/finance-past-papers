@@ -133,6 +133,7 @@ export default {
       }
     });
     focusAnchor(root, resolveAnchor(p.section, p.anchor), { smooth: false });
+    if (p.section.id === 'review') mountReadingProgress(ctx);
   },
 
   /** Same page, different anchor: scroll there without re-rendering. */
@@ -141,3 +142,40 @@ export default {
     else window.scrollTo({ top: 0, behavior: 'smooth' });
   },
 };
+
+/**
+ * Reading progress bar (Module Review only): a thin line along the bottom of
+ * the top bar that fills left to right as you scroll, so 50% down the page
+ * = the line reaches halfway across.
+ */
+function mountReadingProgress(ctx) {
+  const nav = document.querySelector('.topnav');
+  if (!nav) return;
+  const bar = document.createElement('div');
+  bar.className = 'read-progress';
+  bar.setAttribute('role', 'progressbar');
+  bar.setAttribute('aria-label', 'Reading progress');
+  bar.setAttribute('aria-valuemin', '0');
+  bar.setAttribute('aria-valuemax', '100');
+  bar.innerHTML = '<span class="read-progress__fill"></span>';
+  nav.appendChild(bar);
+  const fill = bar.firstElementChild;
+  let raf = 0;
+  const update = () => {
+    raf = 0;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    fill.style.transform = `scaleX(${pct})`;
+    bar.setAttribute('aria-valuenow', String(Math.round(pct * 100)));
+  };
+  const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  update();
+  ctx.onLeave(() => {
+    window.removeEventListener('scroll', onScroll);
+    window.removeEventListener('resize', onScroll);
+    if (raf) cancelAnimationFrame(raf);
+    bar.remove();
+  });
+}

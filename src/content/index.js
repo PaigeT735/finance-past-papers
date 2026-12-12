@@ -11,19 +11,29 @@ import apr2020 from './papers/2020-04.js';
 import mockD from './papers/mock-d.js';
 import mockE from './papers/mock-e.js';
 import mockF from './papers/mock-f.js';
+import v2Mock1 from './papers/v2-mock-1.js';
+import v2Mock2 from './papers/v2-mock-2.js';
+import v2Mock3 from './papers/v2-mock-3.js';
+import v2Mock4 from './papers/v2-mock-4.js';
+import v2Mock5 from './papers/v2-mock-5.js';
+import V2_INTEL_PAGE from './v2-intel.js';
 import GUIDE_PAGE from './guide.js';
 import REVIEW_PAGE from './review.js';
 import formulaSheet from './formula-sheet.js';
 import { TOPICS } from './topics.js';
 
-export const PAPERS = [dec2025, dec2024, may2022, may2021, apr2020, mockD, mockE, mockF];
+const ORIGINAL_PAPERS = [dec2025, dec2024, may2022, may2021, apr2020, mockD, mockE, mockF];
+/** v2: the five mock papers from the 12 December 2026 exam intelligence report */
+const V2_PAPERS = [v2Mock1, v2Mock2, v2Mock3, v2Mock4, v2Mock5];
+export const PAPERS = [...ORIGINAL_PAPERS, ...V2_PAPERS];
+export const V2_INTEL = V2_INTEL_PAGE;
 export const GUIDE = GUIDE_PAGE;
 export const REVIEW = REVIEW_PAGE;
-export const GUIDES = [REVIEW_PAGE, GUIDE_PAGE];
+export const GUIDES = [REVIEW_PAGE, GUIDE_PAGE, V2_INTEL_PAGE];
 export const FORMULA_SHEET = formulaSheet;
 
-/** Pages in tab order: formula sheet, trends, past exams (newest first), then the mock exams. */
-export const SECTIONS = [FORMULA_SHEET, REVIEW, GUIDE, ...PAPERS];
+/** Pages in tab order: formula sheet, review, trends, past exams (newest first), the mock exams, then the v2 set (intelligence page + five mocks). */
+export const SECTIONS = [FORMULA_SHEET, REVIEW, GUIDE, ...ORIGINAL_PAPERS, V2_INTEL_PAGE, ...V2_PAPERS];
 export const sectionById = new Map(SECTIONS.map((s) => [s.id, s]));
 
 /** Question parts: partId -> { part, question, section } */

@@ -115,6 +115,7 @@ for (const paper of PAPERS) {
       for (const key of ['id', 'label', 'marks', 'type', 'prompt']) if (part[key] == null) errors.push(`${w}: missing ${key}`);
       if (!['essay', 'calc'].includes(part.type)) errors.push(`${w}: type must be 'essay' or 'calc'`);
       checkRich(part.prompt, `${w}.prompt`);
+      part.table?.columns.concat(part.table.rows.flat()).forEach((x) => checkRich(x, `${w}.table`));
       checkRich(part.approach, `${w}.approach`);
       checkRich(part.result, `${w}.result`);
       (part.given ?? []).forEach(([k, v], i) => { checkRich(k, `${w}.given[${i}]`); checkRich(v, `${w}.given[${i}]`); });

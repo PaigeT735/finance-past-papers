@@ -8,6 +8,8 @@ import { cardIndex } from '../content/index.js';
 import { topicById } from '../content/topics.js';
 
 const label = (text, hint = '') => `<h4 class="block__label">${text}${hint ? `<span class="block__hint">${hint}</span>` : ''}</h4>`;
+/** Optional data table shown with the question itself (e.g. returns or sources of finance). */
+const promptTable = (tb) => (tb ? `<div class="qcard__table">${table(tb)}</div>` : '');
 const paras = (v) => [].concat(v ?? []).map((p) => `<p>${rich(p)}</p>`).join('');
 /** Bullet list. An item may be a string, or { label, items } for a labelled group of sub-bullets. */
 const list = (items) =>
@@ -85,7 +87,7 @@ export function renderQuestionPart(part, question, section) {
       <h3 class="fcard__title" id="${part.id}-title">Question ${escapeHtml(part.label)}</h3>
       ${topics ? `<div class="qcard__topics">${topics}</div>` : ''}
     </div>
-    <div class="fcard__formula qcard__prompt">${rich(part.prompt)}</div>
+    <div class="fcard__formula qcard__prompt">${rich(part.prompt)}${promptTable(part.table)}</div>
     <button class="fcard__toggle" type="button" aria-expanded="false" aria-controls="${part.id}-body">
       <span class="fcard__toggle-text"><span class="fcard__toggle-show">Show answer</span><span class="fcard__toggle-hide">Hide answer</span></span>
       <span class="fcard__toggle-hint">${hints}</span>${icons.chevron}

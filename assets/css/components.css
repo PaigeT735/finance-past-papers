@@ -410,8 +410,9 @@ kbd {
 .badge { font-weight: 600; }
 
 /* ---------- Question cards ---------- */
-.qcard__prompt { text-align: left; font-size: 1.04rem; line-height: 1.7; color: var(--ink-1); padding: var(--s-5) var(--s-6); }
+.qcard__prompt { white-space: pre-line; text-align: left; font-size: 1.04rem; line-height: 1.7; color: var(--ink-1); padding: var(--s-5) var(--s-6); }
 .qcard__prompt .katex { font-size: 1em; }
+.qcard__table { margin-top: var(--s-4); font-size: 0.95rem; }
 .qcard__topics { display: flex; flex-wrap: wrap; gap: 6px; margin-top: var(--s-3); }
 .badge--topic { font-weight: 500; color: var(--ink-2); background: rgba(var(--glass-rgb), calc(0.5 * var(--glass-k))); }
 .badge--must { color: var(--trap); border-color: color-mix(in srgb, var(--trap) 35%, transparent); }

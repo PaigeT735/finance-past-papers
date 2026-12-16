@@ -20,13 +20,16 @@ import V2_INTEL_PAGE from './v2-intel.js';
 import GUIDE_PAGE from './guide.js';
 import REVIEW_PAGE from './review.js';
 import FINAL_REVIEW_PAGE from './final-review.js';
+import calcPractice from './calc-practice.js';
 import formulaSheet from './formula-sheet.js';
 import { TOPICS } from './topics.js';
 
 const ORIGINAL_PAPERS = [dec2025, dec2024, may2022, may2021, apr2020, mockD, mockE, mockF];
 /** v2: the five mock papers from the 12 December 2026 exam intelligence report */
 const V2_PAPERS = [v2Mock1, v2Mock2, v2Mock3, v2Mock4, v2Mock5];
-export const PAPERS = [...ORIGINAL_PAPERS, ...V2_PAPERS];
+/** Calculation practice: 15 maths questions, laid out like a paper so cards, links and topic views work. */
+export const CALC_PRACTICE = calcPractice;
+export const PAPERS = [...ORIGINAL_PAPERS, ...V2_PAPERS, calcPractice];
 export const V2_INTEL = V2_INTEL_PAGE;
 export const GUIDE = GUIDE_PAGE;
 export const REVIEW = REVIEW_PAGE;
@@ -34,8 +37,8 @@ export const FINAL_REVIEW = FINAL_REVIEW_PAGE;
 export const GUIDES = [FINAL_REVIEW_PAGE, REVIEW_PAGE, GUIDE_PAGE, V2_INTEL_PAGE];
 export const FORMULA_SHEET = formulaSheet;
 
-/** Pages in tab order: formula sheet, final review, review, trends, past exams (newest first), the mock exams, then the v2 set (intelligence page + five mocks). */
-export const SECTIONS = [FORMULA_SHEET, FINAL_REVIEW_PAGE, REVIEW, GUIDE, ...ORIGINAL_PAPERS, V2_INTEL_PAGE, ...V2_PAPERS];
+/** Pages in tab order: formula sheet, final review, calculation practice, review, trends, past exams (newest first), the mock exams, then the v2 set (intelligence page + five mocks). */
+export const SECTIONS = [FORMULA_SHEET, FINAL_REVIEW_PAGE, calcPractice, REVIEW, GUIDE, ...ORIGINAL_PAPERS, V2_INTEL_PAGE, ...V2_PAPERS];
 export const sectionById = new Map(SECTIONS.map((s) => [s.id, s]));
 
 /** Question parts: partId -> { part, question, section } */
@@ -60,7 +63,7 @@ export function partsByTopic() {
 
 const allParts = [...partIndex.values()];
 export const STATS = {
-  papers: PAPERS.length,
+  papers: PAPERS.length - 1, // calc practice is not a paper
   questions: PAPERS.reduce((n, p) => n + p.questions.length, 0),
   parts: allParts.length,
   calcs: allParts.filter((e) => e.part.type === 'calc').length,

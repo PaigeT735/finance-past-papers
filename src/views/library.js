@@ -44,6 +44,16 @@ function renderGuide(section) {
   </div>`;
 }
 
+/** Optional briefing above a paper's questions (Calculation Practice), in the flat document style. */
+function renderIntro(intro) {
+  return `<div class="guide--flat paper-intro">${intro
+    .map((s) => `<section class="qgroup guide-sec" id="${s.id}">
+        <div class="qgroup__head"><h2 class="qgroup__num">${escapeHtml(s.title)}</h2></div>
+        <div class="guide-body">${s.blocks.map(answerBlock).join('')}</div>
+      </section>`)
+    .join('')}</div>`;
+}
+
 function renderPaper(paper) {
   const questions = paper.questions
     .map((q) => {
@@ -52,7 +62,7 @@ function renderPaper(paper) {
       <section class="qgroup" id="${paper.id}-q${q.number}">
         <div class="qgroup__head">
           <h2 class="qgroup__num">Question ${q.number}</h2>
-          <span class="qgroup__meta">${q.compulsory ? 'Compulsory' : 'Optional'} · ${marks} marks</span>
+          <span class="qgroup__meta">${q.compulsory ? 'Compulsory' : paper.practice ? 'Practice' : 'Optional'} · ${marks} marks</span>
         </div>
         <div class="cards">${q.parts.map((part) => renderQuestionPart(part, q, paper)).join('')}</div>
       </section>`;
@@ -64,8 +74,10 @@ function renderPaper(paper) {
     <div class="section-wrap">
       <header class="section-hero">
         <h1 class="section-hero__title">${escapeHtml(paper.title)}</h1>
-        <p class="section-hero__lede">${rich(paper.summary)}</p>
+        <p class="section-hero__lede">${rich(paper.summary)}</p>${paper.timing && paper.intro ? `
+        <p class="section-hero__lede">${rich(paper.timing)}</p>` : ''}
       </header>
+      ${paper.intro ? renderIntro(paper.intro) : ''}
       ${questions}
     </div>
   </div>`;

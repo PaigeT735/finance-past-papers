@@ -133,7 +133,7 @@ export default {
       }
     });
     focusAnchor(root, resolveAnchor(p.section, p.anchor), { smooth: false });
-    if (p.section.id === 'review') mountReadingProgress(ctx);
+    if (p.section.id === 'review' || p.section.id === 'final-review') mountReadingProgress(ctx);
   },
 
   /** Same page, different anchor: scroll there without re-rendering. */
@@ -144,7 +144,7 @@ export default {
 };
 
 /**
- * Reading progress bar (Module Review only): a thin line along the bottom of
+ * Reading progress bar (Module Review and Final Review): a thin line along the bottom of
  * the top bar that fills left to right as you scroll, so 50% down the page
  * = the line reaches halfway across.
  */

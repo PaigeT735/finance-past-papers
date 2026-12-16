@@ -19,6 +19,7 @@ import v2Mock5 from './papers/v2-mock-5.js';
 import V2_INTEL_PAGE from './v2-intel.js';
 import GUIDE_PAGE from './guide.js';
 import REVIEW_PAGE from './review.js';
+import FINAL_REVIEW_PAGE from './final-review.js';
 import formulaSheet from './formula-sheet.js';
 import { TOPICS } from './topics.js';
 
@@ -29,11 +30,12 @@ export const PAPERS = [...ORIGINAL_PAPERS, ...V2_PAPERS];
 export const V2_INTEL = V2_INTEL_PAGE;
 export const GUIDE = GUIDE_PAGE;
 export const REVIEW = REVIEW_PAGE;
-export const GUIDES = [REVIEW_PAGE, GUIDE_PAGE, V2_INTEL_PAGE];
+export const FINAL_REVIEW = FINAL_REVIEW_PAGE;
+export const GUIDES = [FINAL_REVIEW_PAGE, REVIEW_PAGE, GUIDE_PAGE, V2_INTEL_PAGE];
 export const FORMULA_SHEET = formulaSheet;
 
-/** Pages in tab order: formula sheet, review, trends, past exams (newest first), the mock exams, then the v2 set (intelligence page + five mocks). */
-export const SECTIONS = [FORMULA_SHEET, REVIEW, GUIDE, ...ORIGINAL_PAPERS, V2_INTEL_PAGE, ...V2_PAPERS];
+/** Pages in tab order: formula sheet, final review, review, trends, past exams (newest first), the mock exams, then the v2 set (intelligence page + five mocks). */
+export const SECTIONS = [FORMULA_SHEET, FINAL_REVIEW_PAGE, REVIEW, GUIDE, ...ORIGINAL_PAPERS, V2_INTEL_PAGE, ...V2_PAPERS];
 export const sectionById = new Map(SECTIONS.map((s) => [s.id, s]));
 
 /** Question parts: partId -> { part, question, section } */

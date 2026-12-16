@@ -203,3 +203,26 @@ details.paper-meta .meta-list { margin-top: 0; }
 .guide-body .block + .block { margin-top: 0; }
 .guide-sec { scroll-margin-top: calc(var(--topnav-h, 64px) + 16px); }
 @media (max-width: 600px) { .guide-body { padding: var(--s-4); } }
+
+/* ---------- Flat guide layout (Final Review): reads like a document, no panels ---------- */
+.guide--flat .section-hero__lede { max-width: none; }
+.guide--flat .guide-body { display: block; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.guide--flat .qgroup__head { margin-bottom: var(--s-2); }
+.guide--flat .qgroup + .qgroup { margin-top: var(--s-12); }
+.guide--flat .qgroup__num { white-space: normal; font-size: 1.75rem; font-weight: 400; }
+.guide--flat .block { font-size: 1rem; line-height: 1.7; }
+.guide--flat .block + .block { margin-top: var(--s-4); }
+.guide--flat .block__label { margin: var(--s-8) 0 var(--s-3); font-size: 1.18rem; font-weight: 600; line-height: 1.35; }
+.guide--flat .block__label::before { display: none; }
+.guide--flat .guide-body > .block:first-child .block__label { margin-top: var(--s-4); }
+.guide--flat .block p { max-width: none; }
+.guide--flat .answer-formula { margin: var(--s-4) 0; padding: var(--s-2) 0; background: none; border: 0; border-radius: 0; text-align: center; }
+.guide--flat .list li::before { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); opacity: 0.75; top: 0.72em; }
+.guide--flat .list li + li { margin-top: var(--s-2); }
+.guide--flat .mini-table { margin: var(--s-4) 0 var(--s-5); border: 1px solid var(--line-2); border-radius: var(--r-md, 12px); overflow-x: auto; }
+.guide--flat .mini-table th + th, .guide--flat .mini-table td + td { border-left: 1px solid var(--line-1); }
+.guide--flat .mini-table td:first-child { font-weight: 500; color: var(--ink-1); }
+@media (max-width: 600px) {
+  .guide--flat .qgroup__num { font-size: 1.45rem; }
+  .guide--flat .mini-table td, .guide--flat .mini-table th { min-width: 140px; }
+}

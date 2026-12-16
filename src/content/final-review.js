@@ -44,6 +44,7 @@ const finalReview = {
   title: 'Final Review',
   short: 'Final Review',
   accent: 'oligopoly',
+  layout: 'flat', // plain document layout: text spans the page, no panels
   summary: t`Everything for the exam on **one page, topic by topic**, with the **most-examined topics first**. It merges the **lectures** (1–21, with every worked example), the **readings** (Brealey Ch 1 and 5; S&S Ch 6, 8, 9, 12, 13, 15, 16) and the **five past papers** (what is asked, how often, in what words). Each topic has **how it is examined**, the ideas explained, worked examples, a **full-marks answer plan** and the traps. Built to be read in **about 3 hours**: start with the plan below.`,
   sections: sections.map((sec) => ({ ...sec, blocks: sec.blocks.flatMap(inOrder) })),
 };

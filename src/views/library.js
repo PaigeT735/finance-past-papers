@@ -32,7 +32,7 @@ function renderGuide(section) {
       </section>`)
     .join('');
   return `
-  <div class="page" data-accent="${section.accent}">
+  <div class="page${section.layout === 'flat' ? ' guide--flat' : ''}" data-accent="${section.accent}">
     <div class="section-wrap">
       <header class="section-hero">
         <h1 class="section-hero__title">${escapeHtml(section.title)}</h1>
